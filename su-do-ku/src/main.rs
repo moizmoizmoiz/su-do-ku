@@ -28,28 +28,36 @@ fn is_valid(board: &[[u8; 9]; 9], row: usize, col: usize, digit: u8) -> bool {
     return true;
 }
 
-
-fn find_empty(board: &[[u8; 9]; 9]) -> Option<(usize, usize)>
-{
-    for r in 0..8 {
-        for c in 0..8 {
+fn find_empty(board: &[[u8; 9]; 9]) -> Option<(usize, usize)> {
+    for r in 0..9 {
+        for c in 0..9 {
             if board[r][c] == 0 {
-                return Some((r,c));
-            }     
-        } 
-    } None
+                return Some((r, c));
+            }
+        }
+    }
+    None
 }
 
+fn solve_sudoku(board: &mut [[u8; 9]; 9]) -> bool {
+    fn backtrack(board: &mut [[u8; 9]; 9]) -> bool {
+        if let Some((row, col)) = find_empty(board) {
+            for digit in 1..=9 {
+                if is_valid(board, row, col, digit) {
+                    board[row][col] = digit;
+                    if backtrack(board) {
+                        return true;
+                    }
+                    board[row][col] = 0;
+                }
+            }
+            return false;
+        }
+        true
+    }
 
-// fn solve_sudoku(board: &mut [[u8; 9]; 9]){
-
-// fn backtrack() {
-
-// }
-
-
-
-// }
+    backtrack(board)
+}
 
 fn format_cell(value: u8) -> String {
     if value == 0 {
@@ -58,7 +66,6 @@ fn format_cell(value: u8) -> String {
         format!("\x1b[34m{}\x1b[0m", value)
     }
 }
-
 
 fn display_board(&board: &[[u8; 9]; 9]) {
     println!("\n┏━━━┯━━━┯━━━┳━━━┯━━━┯━━━┳━━━┯━━━┯━━━┓");
@@ -76,7 +83,8 @@ fn display_board(&board: &[[u8; 9]; 9]) {
             format_cell(row[5]),
             format_cell(row[6]),
             format_cell(row[7]),
-            format_cell(row[8]), rownum - 1
+            format_cell(row[8]),
+            rownum - 1
         );
 
         // TODO: 3 and 6 in same if block
@@ -95,20 +103,25 @@ fn display_board(&board: &[[u8; 9]; 9]) {
 }
 
 fn main() {
-    let board: [[u8; 9]; 9] = [
-        [3, 0, 6, 5, 0, 8, 4, 0, 0],
-        [5, 2, 0, 0, 0, 0, 0, 0, 0],
-        [0, 8, 7, 0, 0, 0, 0, 3, 1],
-        [0, 0, 3, 0, 1, 0, 0, 8, 0],
-        [9, 0, 0, 8, 6, 3, 0, 0, 5],
-        [0, 5, 0, 0, 9, 0, 6, 0, 0],
-        [1, 3, 0, 0, 0, 0, 2, 5, 0],
-        [0, 0, 0, 0, 0, 0, 0, 7, 4],
-        [0, 0, 5, 2, 0, 6, 3, 0, 0],
+    let mut board: [[u8; 9]; 9] = [
+        [0, 0, 0, 0, 0, 0, 0, 6, 0],
+        [0, 8, 6, 0, 0, 0, 3, 0, 0],
+        [4, 5, 2, 0, 8, 0, 0, 0, 0],
+        [0, 0, 0, 8, 0, 0, 9, 0, 0],
+        [0, 2, 7, 3, 0, 9, 0, 5, 0],
+        [1, 0, 8, 2, 0, 0, 0, 0, 0],
+        [2, 0, 0, 5, 9, 0, 0, 0, 4],
+        [0, 0, 0, 0, 0, 0, 6, 8, 0],
+        [0, 0, 0, 7, 6, 4, 0, 0, 9],
     ];
 
+    println!("Initial board:");
     display_board(&board);
 
-    println!("{}", is_valid(&board, 3, 5, 9));
-    println!("{:?}", find_empty(&board));
+    if solve_sudoku(&mut board) {
+        println!("Solved!");
+        display_board(&board);
+    } else {
+        println!("This board is unsolvable!");
+    }
 }
