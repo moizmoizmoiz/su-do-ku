@@ -1,4 +1,7 @@
-fn is_valid(board: &mut [[u8; 9]; 9], row: usize, col: usize, digit: u8) -> bool {
+fn is_valid(board: &[[u8; 9]; 9], row: usize, col: usize, digit: u8) -> bool {
+    // Check if the digit is valid to be placed in the given row and column and the 3x3 subgrid
+    // the subgrid is calculated from the division on 3. we get the start of the row for subgrid and the start col
+
     for c in 0..9 {
         if board[row][c] == digit {
             return false;
@@ -25,7 +28,26 @@ fn is_valid(board: &mut [[u8; 9]; 9], row: usize, col: usize, digit: u8) -> bool
     return true;
 }
 
-// fn solve_sudoku(board: &mut [[u8; 9]; 9]) -> [[u8; 9]; 9] {
+
+fn find_empty(board: &[[u8; 9]; 9]) -> Option<(usize, usize)>
+{
+    for r in 0..8 {
+        for c in 0..8 {
+            if board[r][c] == 0 {
+                return Some((r,c));
+            }     
+        } 
+    } None
+}
+
+
+// fn solve_sudoku(board: &mut [[u8; 9]; 9]){
+
+// fn backtrack() {
+
+// }
+
+
 
 // }
 
@@ -37,6 +59,7 @@ fn format_cell(value: u8) -> String {
     }
 }
 
+
 fn display_board(&board: &[[u8; 9]; 9]) {
     println!("\n┏━━━┯━━━┯━━━┳━━━┯━━━┯━━━┳━━━┯━━━┯━━━┓");
     let mut rownum = 1;
@@ -44,7 +67,7 @@ fn display_board(&board: &[[u8; 9]; 9]) {
     //TODO: Can use enumerate too for much cleaner code
     for row in board.iter() {
         println!(
-            "┃ {} ┆ {} ┆ {} ┃ {} ┆ {} ┆ {} ┃ {} ┆ {} ┆ {} ┃",
+            "┃ {} ┆ {} ┆ {} ┃ {} ┆ {} ┆ {} ┃ {} ┆ {} ┆ {} ┃  {} ",
             format_cell(row[0]),
             format_cell(row[1]),
             format_cell(row[2]),
@@ -53,7 +76,7 @@ fn display_board(&board: &[[u8; 9]; 9]) {
             format_cell(row[5]),
             format_cell(row[6]),
             format_cell(row[7]),
-            format_cell(row[8])
+            format_cell(row[8]), rownum - 1
         );
 
         // TODO: 3 and 6 in same if block
@@ -68,10 +91,11 @@ fn display_board(&board: &[[u8; 9]; 9]) {
     }
 
     println!("┗━━━┷━━━┷━━━┻━━━┷━━━┷━━━┻━━━┷━━━┷━━━┛\n");
+    println!("  0   1   2   3   4   5   6   7   8\n");
 }
 
 fn main() {
-    let mut board: [[u8; 9]; 9] = [
+    let board: [[u8; 9]; 9] = [
         [3, 0, 6, 5, 0, 8, 4, 0, 0],
         [5, 2, 0, 0, 0, 0, 0, 0, 0],
         [0, 8, 7, 0, 0, 0, 0, 3, 1],
@@ -85,5 +109,6 @@ fn main() {
 
     display_board(&board);
 
-    println!("{}", is_valid(&mut board, 0, 1, 7));
+    println!("{}", is_valid(&board, 3, 5, 9));
+    println!("{:?}", find_empty(&board));
 }
