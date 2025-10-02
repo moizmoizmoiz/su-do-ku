@@ -1,3 +1,5 @@
+use std::io::{self, Write};
+
 fn is_valid(board: &[[u8; 9]; 9], row: usize, col: usize, digit: u8) -> bool {
     // Check if the digit is valid to be placed in the given row and column and the 3x3 subgrid
     // the subgrid is calculated from the division on 3. we get the start of the row for subgrid and the start col
@@ -102,18 +104,35 @@ fn display_board(&board: &[[u8; 9]; 9]) {
     println!("  0   1   2   3   4   5   6   7   8\n");
 }
 
+fn string_parse(input: &str) -> [[u8; 9]; 9] {
+    let mut board = [[0u8; 9]; 9];
+    let cleaned_input: String = input.chars().filter(|c| !c.is_whitespace()).collect();
+
+    if cleaned_input.len() != 81 {
+        panic!("Input must have exactly 81 digits (0-9) for Sudoku!");
+    }
+
+    for (i, ch) in cleaned_input.chars().enumerate() {
+        let r = i / 9;
+        let c = i % 9;
+        board[r][c] = ch.to_digit(10).unwrap() as u8;
+    }
+
+    board
+}
+
 fn main() {
-    let mut board: [[u8; 9]; 9] = [
-        [0, 0, 0, 0, 0, 0, 0, 6, 0],
-        [0, 8, 6, 0, 0, 0, 3, 0, 0],
-        [4, 5, 2, 0, 8, 0, 0, 0, 0],
-        [0, 0, 0, 8, 0, 0, 9, 0, 0],
-        [0, 2, 7, 3, 0, 9, 0, 5, 0],
-        [1, 0, 8, 2, 0, 0, 0, 0, 0],
-        [2, 0, 0, 5, 9, 0, 0, 0, 4],
-        [0, 0, 0, 0, 0, 0, 6, 8, 0],
-        [0, 0, 0, 7, 6, 4, 0, 0, 9],
-    ];
+    let mut input = String::new();
+    println!("Enter Sudoku board as 81 digits (use 0 for empty cells):");
+
+    // 200009000090500060815070900100067090900450002030000008050000820400000016300200007
+    // 006500000705002300030000080050096070104000008000820000020000090007200400000007500
+    // 
+
+    io::stdout().flush().unwrap(); // prompt shows before input
+    io::stdin().read_line(&mut input).unwrap();
+
+    let mut board = string_parse(&input);
 
     println!("Initial board:");
     display_board(&board);

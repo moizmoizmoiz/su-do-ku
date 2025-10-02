@@ -23,3 +23,6 @@ The implementation uses the classic **backtracking algorithm** to solve Sudoku p
 - Deploy this solver as a **binary service**.
 Finally,
 - Generate 5M puzzles and solve them 😊  - https://norvig.com/sudoku.html
+
+
+Thank you **[@MusabZamann](https://github.com/MusabZamann)** for the motivation and maa, the sudoku addict, for the inspiration.  
