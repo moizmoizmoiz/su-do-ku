@@ -39,6 +39,7 @@ fn find_empty(board: &[[u8; 9]; 9]) -> Option<(usize, usize)> {
         }
     }
     None
+    
 }
 
 fn solve_sudoku(board: &mut [[u8; 9]; 9]) -> bool {
