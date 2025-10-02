@@ -1,5 +1,25 @@
-# su-do-ku
+# Rust Sudoku Solver 🦀
 
-[What would be the fastest (performance wise) way to implement a sudoku-like possibilities set?](https://www.reddit.com/r/rust/comments/1ekwori/what_would_be_the_fastest_performance_wise_way_to/)
+![I should write a Sudoku solver](https://t-dillon.github.io/tdoku/i-should-write-a-sudoku-solver.png)
+<sub>Image credit: [t-dillon.github.io/tdoku](https://t-dillon.github.io/tdoku/)</sub>
 
-[Algorithm for solving Sudoku](https://stackoverflow.com/questions/1697334/algorithm-for-solving-sudoku)
+
+This is my **first ever Rust project**, written completely on my own.  
+Written in pure Rust, as a way to kickstart my Rust learning journey, a milestone project that helped me understand ownership, borrowing, and lifetimes better.
+After hours of arguing with the compiler and digging into the borrow checker docs, I finally managed to rewrite the 
+
+## **Sudoku solving algorithm**.  
+
+The implementation uses the classic **backtracking algorithm** to solve Sudoku puzzles, (labelled as LeetCode - [Hard problem](https://leetcode.com/problems/sudoku-solver/).)
+
+---
+
+## 🚀 Future Work
+- Optimize the algorithm:
+  - Use **candidates** instead of brute force.
+  - Start with cells that have the **least number of candidates**.
+  - Update candidate sets after a successful propagation.
+  - Dancing link algorithm
+- Deploy this solver as a **binary service**.
+Finally,
+- Generate own puzzle and solve them.
