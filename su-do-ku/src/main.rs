@@ -1,5 +1,5 @@
 use std::io::{self, Write};
-
+// TODO: Use traits
 fn is_valid(board: &[[u8; 9]; 9], row: usize, col: usize, digit: u8) -> bool {
     // Check if the digit is valid to be placed in the given row and column and the 3x3 subgrid
     // the subgrid is calculated from the division on 3. we get the start of the row for subgrid and the start col
